@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  TEMPLATE 2 OF 2 - FUTURE WEB APPROACH
+  Personal Portfolio / Project Page
+  Framework: Tailwind CSS (CDN Play, no install required)
+  JavaScript: NONE - pure HTML5 + Tailwind CSS only
+  ============================================================
+  IADT | Web Applications in the AI Era
+  Janet Xiu Shi | © janetxiushi all rights reserved
+
+  HOW TO USE THIS TEMPLATE:
+  1. Replace all placeholder text (marked with [SQUARE BRACKETS])
+  2. Replace placeholder image paths with your own image files
+  3. To change colours, update the hex values in the tailwind.config below
+  4. Keep the semantic HTML structure - NEVER replace semantic tags with <div>
+
+  FORBIDDEN TAGS IN THIS CLASS:
+  <div>  - use semantic elements: <section>, <article>, <aside>,
+           <figure>, <header>, <nav>, <main>, <footer> instead
+  <br>   - use CSS margin or padding for spacing, never line-break tags
+  <hr>   - use CSS border-bottom on a section for visual dividers
+
+  WHAT TAILWIND DOES:
+  Tailwind gives you low-level utility classes that map directly to
+  CSS properties. Instead of writing a separate CSS file, you compose
+  styles by stacking classes directly on your HTML elements.
+
+  READING TAILWIND CLASSES - QUICK REFERENCE:
+  p-4     = padding: 16px  (4 x 4px base unit)
+  p-8     = padding: 32px  (8 x 4px base unit)
+  mt-4    = margin-top: 16px
+  mb-6    = margin-bottom: 24px
+  text-xl = font-size: 1.25rem
+  font-bold = font-weight: 700
+  rounded = border-radius: 4px
+  rounded-lg = border-radius: 8px
+  shadow-md = box-shadow: medium depth shadow
+  flex    = display: flex
+  grid    = display: grid
+  w-full  = width: 100%
+  max-w-2xl = max-width: 42rem (672px)
+  ============================================================
+-->
+<html lang="en">
+
+<head>
+  <!-- QUIZ TOPIC: HTML Document Structure - every page starts with this skeleton -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!--
+    QUIZ TOPIC: Three-Layer Model
+    The <title> is part of the HEAD - it does not display on the page,
+    but it tells the browser and search engines what this page is about.
+  -->
+  <title> Kate Rutledge | Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <!--
+    Tailwind CSS - loaded from CDN Play
+    This single <script> tag gives you access to all Tailwind utility classes.
+    QUIZ TOPIC: External stylesheet - the professional way to apply CSS.
+    Tailwind's CDN version works via a script tag that generates CSS on the fly.
+    For production projects, Tailwind is installed via npm and compiled.
+  -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!--
+    Tailwind Config - define your custom colour palette here.
+    QUIZ TOPIC: 3-Colour Rule
+    Professional designs use no more than 3-4 core colours.
+    By defining them here, you can use them as Tailwind classes
+    throughout the page: text-accent, bg-dark, bg-surface, etc.
+  -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            /* Background - Black */
+            dark:    '#000000',
+            /* Slightly lighter surface for cards */
+            surface: '#7F5EAD',
+            /* Accent - Pink */
+            accent:  '#F07D9A',
+            /* Text - White */
+            text:    '#f1f5f9',
+            /* I used these colours as my theme bc they match the brand colours of my channel */
+          },
+           fontFamily: {
+        heading:    ['"Times New Roman"', 'serif'],
+        body:       ['"Comic Sans MS"', 'sans-serif'],
+        }
+          
+        }
+      }
+    }
+  </script>
+
+  <!--
+    Custom CSS for things Tailwind does not handle natively,
+    such as pseudo-class :focus with outline, and :active states.
+    QUIZ TOPIC: Internal <style> block - valid, but for a real project
+    move this to an external file: styles.css
+  -->
+  <style>
+    /*
+      QUIZ TOPIC: CSS Pseudo-class :hover
+      Tailwind handles most hover states with the hover: prefix (e.g. hover:text-accent).
+      But for complex hover effects, a <style> block is cleaner.
+    */
+
+    /*
+      QUIZ TOPIC: CSS Pseudo-class :focus
+      Critical for accessibility. Keyboard users need to see which element is focused.
+    */
+    a:focus,
+    button:focus {
+      outline: 2px solid #BC659F;
+      outline-offset: 4px;
+    }
+
+    /*
+      QUIZ TOPIC: CSS Pseudo-class :active
+      Styles the element at the exact moment it is clicked.
+    */
+    .btn-accent:active {
+      background-color: #BC659F;
+    }
+
+    /*
+      QUIZ TOPIC: Box Model - smooth scroll for anchor links
+    */
+    html {
+      scroll-behavior: smooth;
+    }
+    /* ---- Minecraft archer skills section ---- */
+.archer {
+  position: relative;
+  height: 540px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000000;
+}
+.archer-canvas,
+.archer-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.archer-overlay {
+  pointer-events: none;
+  z-index: 6;
+}
+.archer-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk {
+  position: absolute;
+  z-index: 2;
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+}
+.sk-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  perspective: 600px;
+}
+.sk-inner {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s ease;
+  transform-style: preserve-3d;
+}
+.sk.rev .sk-inner {
+  transform: rotateY(180deg);
+}
+.sk-front,
+.sk-back {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.sk-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 0 4px;
+  border: 3px solid #F07D9A;
+  background: #7F5EAD;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: center;
+  transform: rotateY(180deg);
+}
+.sk-label {
+  position: absolute;
+  top: 92px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+@media (max-width: 520px) {
+  .sk { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+  .sk-label { top: 76px; }
+  .sk-back { font-size: 0.75rem; }
+}
+    .fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade { transition: none; opacity: 1; transform: none; }
+}
+/* ---- Hero sunset fade ---- */
+.hero-fade {
+  background: linear-gradient(180deg,
+    #e27ba1 0px,
+    #b266a8 150px,
+    #5f4488 250px,
+    #2a1d3d 340px,
+    #0d0a12 480px,
+    #000000 100%);
+}
+
+  </style>
+
+</head>
+
+<!--
+  QUIZ TOPIC: Element selector on <body>
+  Tailwind classes applied here set the global background and text colour.
+  bg-dark = background-color: #0f1929 (from our custom config above)
+  text-slate-100 = color: #f1f5f9 (near white, from Tailwind's default palette)
+  font-sans = font-family: system sans-serif stack
+-->
+<body class="bg-dark text-slate-100 font-body">
+
+
+  <!--
+    ============================================================
+    NAVIGATION
+    QUIZ TOPIC: Semantic HTML5 - <header> and <nav>
+    <header> wraps the top section of the page.
+    <nav> tells the browser (and AI crawlers) this is navigation,
+    not regular content. Never use <div id="nav"> for this.
+
+    TAILWIND CLASSES EXPLAINED:
+    sticky top-0 z-10 = position: sticky; top: 0; z-index: 10
+    border-b          = border-bottom: 1px solid
+    border-accent/20  = border colour = accent at 20% opacity
+    px-6 py-4         = padding-left/right: 24px, padding-top/bottom: 16px
+    flex              = display: flex
+    justify-between   = justify-content: space-between
+    items-center      = align-items: center
+    max-w-5xl mx-auto = max-width: 64rem, margin: 0 auto (centred container)
+    ============================================================
+  -->
+<header class="sticky top-0 z-10 border-b border-accent/20 bg-black/10 backdrop-blur-md">
+    <nav class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+
+      <!--
+        QUIZ TOPIC: One <h1> per page rule
+        The brand here uses a strong tag, not an <h1>,
+        because the <h1> is reserved for the hero section below.
+        Only one <h1> per page.
+
+        TAILWIND: text-accent = color: #ccff00 (our custom accent)
+                  font-bold   = font-weight: 700
+                  text-xl     = font-size: 1.25rem
+      -->
+      <a href="#" class="font-heading text-#fffff font-bold text-xl">Kate Rutledge</a>
+
+      <!--
+        TAILWIND: flex gap-6 = display: flex; gap: 24px
+        hover:text-accent = color: accent on hover (Tailwind pseudo-class prefix)
+        transition-colors = smooth colour transition
+        text-slate-400 = muted grey text
+      -->
+
+      <ul class="flex gap-6 list-none"style="margin: 0; padding: 0;">
+        <li><a href="#about"   class="font-body hover:underline underline-offset-4 transition-colors">About</a></li>
+        <li><a href="#skills"  class="font-body hover:underline underline-offset-4 transition-colors">Skills</a></li>
+        <li><a href="#project" class="font-body hover:underline underline-offset-4 transition-colors">Project</a></li>
+        <li><a href="#contact" class="font-body hover:underline underline-offset-4 transition-colors">Contact</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+
+  <!--
+    ============================================================
+    MAIN CONTENT
+    QUIZ TOPIC: Semantic HTML5 - <main>
+    There should be only ONE <main> element per page.
+    It wraps the primary content of the page.
+    ============================================================
+  -->
+  <main>
+
+    <!--
+      ============================================================
+      HERO SECTION
+      QUIZ TOPIC: Semantic HTML5 - <section>
+      QUIZ TOPIC: One <h1> per page - this is the only <h1>.
+
+      TAILWIND CLASSES EXPLAINED:
+      py-24         = padding-top + padding-bottom: 96px (8-point grid: 24 x 4px)
+      text-center   = text-align: center
+      border-b      = border-bottom: 1px solid
+      border-accent = border colour = accent
+      ============================================================
+    -->
+    <section id="hero" class="hero-fade -mt-20 pt-56 pb-28 text-center">
+      <section class="max-w-3xl mx-auto px-6 text-center">
+        <!--
+          QUIZ TOPIC: Heading hierarchy
+          h1 = main topic of the page (one only)
+          h2 = major sub-sections
+          h3 = sub-topics within sections
+          Never skip levels.
+
+          TAILWIND: text-5xl = font-size: 3rem
+                    font-black = font-weight: 900
+                    mb-4 = margin-bottom: 16px
+                    leading-tight = line-height: 1.25
+        -->
+        <h1 class="font-heading text-5xl font-black mb-4 leading-tight">
+          Hi, I am <span class="text-accent">Kate Rutledge</span>
+        </h1>
+
+        <!--
+          TAILWIND: text-lg = font-size: 1.125rem
+                    text-slate-400 = muted grey
+                    mb-8 = margin-bottom: 32px (8-point grid)
+                    max-w-xl mx-auto = constrained width, centred
+        -->
+        <p class="font-body text-lg text-slate-300 mb-8 max-w-xl mx-auto">
+          I'm a Business & digital technology student in IADT and this website is about the Youtube channel I built for my Entrepreneurship Class 
+        </p>
+
+        <!--
+          QUIZ TOPIC: Pseudo-class :active defined in the <style> block above.
+          TAILWIND: inline-block px-8 py-3 = display: inline-block; padding: 12px 32px
+                    font-bold = font-weight: 700
+                    rounded = border-radius: 4px
+                    bg-accent text-dark = background accent, text dark navy
+        -->
+        <a
+          href="#project"
+          class="btn-accent inline-block px-8 py-3 font-bold rounded bg-accent text-dark"
+          style="text-decoration: none;"
+        >
+          The project
+        </a>
+
+      </section>
+    </section>
+
+
+    <!--
+      ============================================================
+      ABOUT SECTION
+      QUIZ TOPIC: Semantic HTML5 - <section> and <article>
+      <article> is used because this bio is self-contained content.
+
+      TAILWIND: py-16 = padding-top + padding-bottom: 64px (8-point grid)
+      ============================================================
+    -->
+    <section id="about" class="py-16"></section>
+      <article class="max-w-5xl mx-auto px-6">
+
+        <!--
+          TAILWIND: text-3xl font-bold mb-10 = heading style + spacing
+          text-accent = colour from our custom config
+        -->
+        <h2 class="font-heading text-3xl font-bold mb-10">
+          Dusk <span class="text-accent">AngeI</span>
+        </h2>
+
+        <!--
+          Two-column layout using CSS Grid.
+          TAILWIND: grid grid-cols-1 lg:grid-cols-2 gap-10
+          = CSS Grid, 1 column on mobile, 2 on large screens, 40px gap
+          QUIZ TOPIC: Responsive design - lg: prefix applies only on large screens.
+        -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+
+          <!--
+            QUIZ TOPIC: Images and Alt Text
+            alt text is not optional. It is essential for:
+            - Screen readers (accessibility)
+            - AI crawlers (machine understanding)
+            - When the image fails to load
+            Poor alt text: "photo" or "image1.jpg"
+            Good alt text: a specific description of what is shown.
+
+            <figure> is the correct semantic element for an image.
+            It groups the image and its context together.
+
+            TAILWIND: rounded-lg = border-radius: 8px
+                      w-full = width: 100%
+                      object-cover = object-fit: cover
+                      h-72 = height: 288px (72 x 4px)
+          -->
+          <figure class="m-0">
+            <img
+              src="yt-profile-banner.png"
+              alt="Photo of the profile picture and basic channel information"
+              class="rounded-lg w-full object-cover 100%"
+            >
+          </figure>
+
+          <section>
+            <!--
+              QUIZ TOPIC: Heading hierarchy - h3 sits under h2
+              TAILWIND: text-xl font-semibold mb-3 text-accentS
+            -->
+            <h3 class="font-heading text-xl font-semibold mb-3 text-accent">
+              Channel History
+            </h3>
+
+            <!--
+              TAILWIND: text-slate-400 = muted grey
+                        leading-relaxed = line-height: 1.625
+                        mb-4 = margin-bottom: 16px
+            -->
+            <p class="text-slate-300 leading-relaxed mb-4">
+              I started this Youtube channel as a project or my Entrepreneurship class. It's based on the video game Minecraft, and its intended purpose is create relatable and realistic content that the average player could connect with, as many major creators build inrealistically in the beggining of the series.
+              </p>
+             <p class="text-slate-300 leading-relaxed mb-4">
+              I chose Minecraft in perticular as I grew up playing the game with family and friends and despite being an "old" game it's still loved by many worldwide.
+            </p>
+          </section>
+
+        </section>
+      </article>
+    </section>
+
+
+    <!--
+      ============================================================
+      SKILLS SECTION
+      QUIZ TOPIC: Semantic HTML5 - <section>
+      QUIZ TOPIC: Unordered list <ul> for non-sequential items.
+      Skills have no ranking order, so <ul> is correct here.
+
+      TAILWIND: bg-[#0a1120] = custom hex background (arbitrary value)
+      ============================================================
+    -->
+    <section id="skills" class="py-16" style="background-color: #000000;">
+      <article class="max-w-5xl mx-auto px-6">
+<!-- i chose the background colour to be black as it let the other colours stand out as accents as they are light colours and it makes them easier to read-->
+        <h2 class="font-heading text-3xl font-bold mb-8">
+          Skills I've <span class="text-accent">Learned</span>
+        </h2>
+
+        <!--
+          QUIZ TOPIC: Semantic HTML - <ul> and <li>
+          Using a list for skills is semantically correct.
+          Tailwind classes on each <li> make them look like badges.
+          This is the Three-Layer Model in practice:
+          HTML = structure (list), CSS = presentation (badge style).
+
+          TAILWIND: flex flex-wrap gap-3 = flexbox row, wraps to next line, 12px gap
+                    list-none p-0 m-0 = remove default list styles
+        -->
+        <p class="text-slate-300 mb-6">
+  Hover over a target block and my Minecraft character will shoot it to reveal the skill.
+</p>
+
+<ul id="skills-list" class="flex flex-wrap gap-3 list-none p-0 m-0">
+          <!--
+            TAILWIND on each badge:
+            px-4 py-2 = padding: 8px 16px (8-point grid)
+            rounded = border-radius: 4px
+            border border-accent = 1px solid accent colour
+            text-accent = text colour = accent
+            text-sm = font-size: 0.875rem
+            QUIZ TOPIC: RGBA - background uses rgba() for transparency
+          -->
+          <li class="px-4 py-2 rounded border border-accent text-accent text-sm" style="background-color: #000000;">Video Editing</li>
+          <li class="px-4 py-2 rounded border border-accent text-accent text-sm" style="background-color: #000000;">Content Creation</li>
+          <li class="px-4 py-2 rounded border border-accent text-accent text-sm" style="background-color: #000000;">Design skills</li>
+          <li class="px-4 py-2 rounded border border-accent text-accent text-sm" style="background-color: #000000;">Audience awareness</li>
+          <li class="px-4 py-2 rounded border border-accent text-accent text-sm" style="background-color: #000000;">Problem Solving</li>
+          <li class="px-4 py-2 rounded border border-accent text-accent text-sm" style="background-color: #000000;">Communication</li>
+          
+        </ul>
+        <section id="archer" class="archer hidden"></section>
+      </article>
+    </section>
+
+
+    <!--
+      ============================================================
+      PROJECT / HOBBY SECTION
+      QUIZ TOPIC: Semantic HTML5 - <article>
+      <article> is used because each project card is self-contained
+      content that could stand alone on another page.
+
+      TAILWIND: py-16 = padding-top + padding-bottom: 64px
+      ============================================================
+    -->
+    <section id="project" class="py-16">
+      <section class="max-w-5xl mx-auto px-6">
+
+        <h2 class="font-heading text-3xl font-bold mb-4">
+          My <span class="text-accent">Videos</span>
+        </h2>
+        <p class="text-slate-300 mb-10">
+          
+        </p>
+
+        <!--
+          Project cards in a 2-column grid.
+          Each card is an <article> - semantically correct for
+          self-contained, reusable content blocks.
+
+          TAILWIND: grid grid-cols-1 lg:grid-cols-2 gap-8
+          = 1 column on mobile, 2 on large screens, 32px gap
+        -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+          <!--
+            PROJECT CARD 1
+            QUIZ TOPIC: Box Model - the Tailwind classes below map to:
+            p-8 = padding: 32px (all sides)
+            border = border: 1px solid
+            rounded-lg = border-radius: 8px
+            shadow-lg = box-shadow: large depth
+            bg-surface = background-color: #162032 (our custom config)
+            QUIZ TOPIC: RGBA used for border colour transparency
+          -->
+            <!-- i used p-8 as the padding bc it provides good spacing -->
+          <article class="p-8 rounded-lg shadow-lg bg-surface" style="border: 1px solid rgb(0, 0, 0);">
+
+            <!--
+              QUIZ TOPIC: Images and Alt Text
+              Describe what is actually in the image specifically.
+              <figure> wraps image + optional caption semantically.
+
+              TAILWIND: rounded mb-4 w-full object-cover
+            -->
+             
+<!-- I used the thumnail instead off playing the actual video and have it linked because it wouldnt work using iframe -->
+        <figure class="m-0 mb-4">
+  <a href="https://youtube.com/shorts/DdzdvqFhGmY" target="_blank">
+    <img
+      src="https://img.youtube.com/vi/DdzdvqFhGmY/0.jpg"
+      alt="Day 1 Minecraft Short"
+      class="rounded"
+      style="width: 100%; height: auto; cursor: pointer; display: block;"
+    />
+  </a>
+</figure>
+
+            <!--
+              QUIZ TOPIC: Heading hierarchy - h3 under h2
+              TAILWIND: text-xl font-bold mb-2
+            -->
+            <h3 class="font-heading text-xl font-bold mb-2">
+               Day 1. what could possibly go wrong?</h3>
+
+            <!--
+              TAILWIND: text-slate-300 leading-relaxed mb-4
+            -->
+            <p class="text-slate-300 leading-relaxed mb-4">
+             This is my most viewed short currently at 4.4K views
+             Published on March 23
+            </p>
+
+            <!--
+              Technology tags using Tailwind utility classes
+              TAILWIND: inline-block px-3 py-1 text-xs rounded
+            -->
+           
+
+          </article>
+
+          <!--
+            PROJECT CARD 2 - duplicate and customise as needed
+          -->
+          <article class="p-8 rounded-lg shadow-lg bg-surface" style="border: 1px solid #000000;">
+
+            <figure class="m-0 mb-4">
+  <a href="https://youtu.be/ZyywPl40uMQ?si=S5SJqCTIeuMj4eP6" target="_blank">
+    <img
+      src="https://img.youtube.com/vi/ZyywPl40uMQ/0.jpg"
+      alt="Day 2 Minecraft Short"
+      class="rounded"
+      style="width: 100%; height: auto; cursor: pointer; display: block;"
+    />
+  </a>
+</figure>
+          
+            
+
+            <h3 class="font-heading text-xl font-bold mb-2"
+            >
+Ep. 1: 5hrs later, ZERO progress | Minecraft "survival </h3>
+
+            <p class="text-slate-300 leading-relaxed mb-4">
+              This is my 1st ever video on the channnel
+              Don't watch it, it's terrible - I mean a learning experience :P
+            </p>
+          </article>
+
+        </section>
+      </section>
+    </section>
+
+
+    <!--
+      ============================================================
+      CONTACT SECTION
+      QUIZ TOPIC: Semantic HTML5 - <section>
+      QUIZ TOPIC: Pseudo-classes :hover and :focus on links
+      :hover is handled by Tailwind's hover: prefix on nav links above.
+      :focus is handled in the <style> block at the top of this file.
+      ============================================================
+    -->
+    <section id="contact" class="py-16 text-center" style="background-color: rgb(0, 0, 0);">
+      <article class="max-w-xl mx-auto px-6">
+
+        <h2 class="font-heading text-3xl font-bold mb-4">
+          Get in <span class="text-accent">Touch</span>
+        </h2>
+
+        <!-- i used a call to action to drive them back to the channel -->
+        <p class="text-slate-300 mb-8">
+          Don't forget to like and subscribe ;3
+        </p>
+
+        <!--
+          QUIZ TOPIC: Pseudo-class :active defined in the <style> block above.
+          TAILWIND: inline-block px-8 py-3 font-bold rounded
+        -->
+        <a
+          href="mailto:k.rutledge.813@gmail.com"
+          class="btn-accent inline-block px-8 py-3 font-bold rounded bg-accent text-dark mb-6"
+          style="text-decoration: none;"
+        >
+          Email Me
+        </a>
+
+        <!--
+          Social links in a semantic <nav> with <ul> list.
+          QUIZ TOPIC: Semantic HTML - use <nav> for navigation groups,
+          even for social links. Use <ul> for the list of links.
+        -->
+            <!-- i added all of my channel links on top of my social media links to provide as many possible was to contact me -->
+        <nav aria-label="Social media links">
+          <ul class="flex justify-center gap-8 list-none mt-6" style="padding: 0; margin: 0;">
+            <li>
+              <a
+                href="https://github.com/KateRut"
+                class="text-slate-300 hover:text-accent transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="text-decoration: none;"
+              >
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://linkedin.com/in/kater813"
+                class="text-slate-300 hover:text-accent transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="text-decoration: none;"
+              >
+                LinkedIn
+              </a>
+            </li>
+              <li>
+              <a
+                href="https://www.youtube.com/channel/UCLLSLFbLvJ3GvjjA5Ykgdow"
+                class="text-slate-300 hover:text-accent transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="text-decoration: none;"
+              >
+                Youtube
+              </a>
+            </li>  <li>
+              <a
+                href="https://www.tiktok.com/@duskangei?_r=1&_t=ZN-95j4tIqG8qU"
+                class="text-slate-300 hover:text-accent transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="text-decoration: none;"
+              >
+                TikTok
+              </a>
+            </li>  <li>
+              <a
+                href="https://www.instagram.com/duskangei?igsh=dWdubjV2eGZoNG85"
+                class="text-slate-300 hover:text-accent transition-colors"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="text-decoration: none;"
+              >
+                Instagram
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+      </article>
+    </section>
+
+  </main>
+
+
+  <!--
+    ============================================================
+    FOOTER
+    QUIZ TOPIC: Semantic HTML5 - <footer>
+    <footer> belongs at the bottom of the page.
+    Never use <div id="footer"> when <footer> is available.
+    QUIZ TOPIC: 8-Point Grid - py-8 = padding-top + bottom: 32px
+    ============================================================
+  -->
+  <footer class="py-8 text-center border-t border-accent/20" style="background-color: rgb(0, 0, 0);">
+    <p class="text-#ffffff text-sm">
+      &copy; 2026 Kate Rutledge &middot; Built with Tailwind CSS &middot; IADT Web Applications in the AI Era
+    </p>
+  </footer>
+
+<script>
+  const items = document.querySelectorAll(
+    'main h1, main h2, main h3, main p, main li, main figure, main a.btn-accent, main a.inline-block'
+  );
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle('show', entry.isIntersecting);
+    });
+  }, { threshold: 0.15 });
+
+  items.forEach((el) => {
+    el.classList.add('fade');
+    observer.observe(el);
+  });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="archer.js"></script>
+</body>
+</html>
